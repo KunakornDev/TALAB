@@ -1,4 +1,5 @@
 /* พื้นฐานของหน้า */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0}
 a{color:#1e4fa3}a:hover{color:#163b7c}
 

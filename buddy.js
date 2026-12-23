@@ -482,10 +482,10 @@ function sculpt(body) {
 (function () {
   const cv = document.getElementById('buddy'), fx = document.getElementById('buddy-fx'), poster = document.getElementById('buddy-poster');
   if (!cv || !fx || !window.BUDDY_MODEL) return;
+  const under = document.getElementById('buddy-bg');
   let him = null;
-  try { him = startBuddy(cv, fx, window.BUDDY_MODEL, document.getElementById('buddy-bg'), window.BUDDY_OUTFITS); } catch (e) { console.warn(e); }
-  window.BUDDY_MODEL = null;
-  if (!him) return; // no WebGL: the still picture stays
+  const start = () => { try { him = startBuddy(cv, fx, window.BUDDY_MODEL, under, window.BUDDY_OUTFITS); } catch (e) { him = null; console.warn(e); } window.BUDDY_MODEL = null; return him; };
+  if (!start()) return; // no WebGL: the still picture stays
 
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   let raf = 0, last = 0, stamp = 0, seen = false, from = null, lastX = 0, moved = false, still = 0;
@@ -510,11 +510,13 @@ function sculpt(body) {
   calm.addEventListener('change', () => { if (him) { him.calm = calm.matches; wake(); } });
   new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) wake(); }).observe(cv);
   new ResizeObserver(() => { if (him) him.draw(); }).observe(cv);
-  cv.addEventListener('webglcontextlost', () => { him = null; show(false); });
+  /* โทรศัพท์อาจยึดหน่วยความจำภาพคืนตอนสลับแอป: โชว์ภาพนิ่งไว้ก่อน แล้วปลุกหุ่นใหม่เมื่อได้คืน */
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); him = null; from = null; clearTimeout(one); clearTimeout(back); show(false); [fx, under].forEach((c) => { if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); }); });
+  cv.addEventListener('webglcontextrestored', () => { const s = document.createElement('script'); s.src = 'model.js'; s.onload = () => { s.remove(); if (!him && window.BUDDY_MODEL && start()) { him.calm = calm.matches; him.frame(0.016); show(true); wake(); } }; s.onerror = () => s.remove(); document.body.append(s); });
 
-  cv.addEventListener('pointerdown', (e) => { if (!him) return; from = [e.clientX, e.clientY]; lastX = e.clientX; moved = false; him.look(null); try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointerdown', (e) => { if (!him || e.button > 0 || !e.isPrimary) return; from = [e.clientX, e.clientY]; lastX = e.clientX; moved = false; him.look(null); try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
   cv.addEventListener('pointermove', (e) => {
-    if (!him) return;
+    if (!him || !e.isPrimary) return;
     if (!from) { if (e.pointerType === 'mouse') him.look(...spot(e)); return; }
     if (!moved && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 7) { moved = true; him.grab(); }
     if (moved) { him.move((e.clientX - lastX) * 0.018); if (him.calm) him.draw(); }
