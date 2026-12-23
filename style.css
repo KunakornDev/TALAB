@@ -2,6 +2,9 @@
 body{margin:0}
 a{color:#1e4fa3}a:hover{color:#163b7c}
 
+/* แถบติดต่อพื้นน้ำเงิน: ลิงก์ทุกแบบต้องเป็นสีขาว รวมถึงลิงก์ที่มือถือสร้างจากเบอร์โทรเอง */
+.me a,.me a:hover,.me a[x-apple-data-detectors]{color:#fff!important;text-decoration:none!important}
+
 /* หนังสือในกระเป๋า: ชี้แล้วเด้งขึ้น */
 .bk,.bk:hover{color:inherit;text-decoration:none}
 .bk{-webkit-tap-highlight-color:transparent}
