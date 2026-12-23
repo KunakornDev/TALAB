@@ -6,9 +6,10 @@
 <meta name="format-detection" content="telephone=no">
 <title>Ta’s Sandbox</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&amp;family=Mitr:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="model.js" defer></script>
-<script src="buddy.js" defer></script>
+<script src="outfits.js?v=2" defer></script>
+<script src="buddy.js?v=2" defer></script>
 </head>
 <body>
 <div style="position: relative; min-height: 100vh; background: #f6f8fc; color: #16233f; font-family: 'IBM Plex Sans Thai','Noto Sans Thai',sans-serif; font-size: 16px; line-height: 1.55; overflow: hidden; display: flex; flex-direction: column">
@@ -127,7 +128,8 @@
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 8px; border-top: 2px dashed #7fa3e0"></div>
 <div style="max-width: 440px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px,3vw,32px)">
 <div style="position: relative; flex: 0 0 clamp(148px,18vw,180px); height: 216px">
-<img id="buddy-poster" src="poster.webp" alt="" style="position: absolute; top: 0; left: -14px; width: calc(100% + 28px); height: 100%; object-fit: cover; object-position: center">
+<canvas id="buddy-bg" aria-hidden="true" style="position: absolute; top: 0; left: -14px; width: calc(100% + 28px); height: 100%; display: block; pointer-events: none"></canvas>
+<img id="buddy-poster" src="poster.webp?v=2" alt="" style="position: absolute; top: 0; left: -14px; width: calc(100% + 28px); height: 100%; object-fit: cover; object-position: center">
 <canvas id="buddy" tabindex="0" role="button" aria-label="โมเดล 3 มิติของ Ta.kunakorn กดเพื่อสะกิด ลูกศรซ้ายขวาเพื่อหมุน" style="position: absolute; top: 0; left: -14px; width: calc(100% + 28px); height: 100%; display: block; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; opacity: 0"></canvas>
 <canvas id="buddy-fx" aria-hidden="true" style="position: absolute; top: 0; left: -14px; width: calc(100% + 28px); height: 100%; display: block; pointer-events: none"></canvas>
 </div>
@@ -139,6 +141,13 @@
 <div><dt style="font-size: 13px; line-height: 1.35; color: #c5d7f7">Facebook</dt><dd style="margin: 0; font-size: clamp(14px,3.8vw,16px); line-height: 1.4; font-weight: 600">Kunakorn Chirawattanaraks</dd></div>
 </dl>
 </div>
+</div>
+<!-- ปุ่มเปลี่ยนชุดของหุ่น 3 มิติ (ตัวชุดอยู่ใน outfits.js) -->
+<div id="wardrobe" class="wd" role="group" aria-label="เปลี่ยนชุดของ Ta.kunakorn" hidden>
+<button type="button" data-fit="0" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M11 5L3 10l3 7 4-2v13h12V15l4 2 3-7-8-5c-1 3-9 3-10 0Z" fill="currentColor"></path></svg><span>ชุดเดิม</span></button>
+<button type="button" data-fit="1" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="21" cy="10" r="5" fill="currentColor"></circle><path d="M2 27C7 27 9 17 14 17c5 0 6 6 10 6 3 0 4-2 6-2v6Z" fill="currentColor"></path></svg><span>ทะเลทราย</span></button>
+<button type="button" data-fit="2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="currentColor"></circle><ellipse cx="16" cy="16" rx="14" ry="4.200" transform="rotate(-22 16 16)" fill="none" stroke="currentColor" stroke-width="2.200"></ellipse></svg><span>อวกาศ</span></button>
+<button type="button" data-fit="3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3l11 4v9c0 7-5 11-11 13C10 27 5 23 5 16V7Z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"></path><path d="M16 8.500l2.200 5 5.300.500-4 3.600 1.200 5.300L16 20l-4.700 2.900 1.200-5.300-4-3.600 5.300-.500Z" fill="currentColor"></path></svg><span>อัศวิน</span></button>
 </div>
 </section>
 
