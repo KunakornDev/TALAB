@@ -1,0 +1,13 @@
+/* พื้นฐานของหน้า */
+body{margin:0}
+a{color:#1e4fa3}a:hover{color:#163b7c}
+
+/* หนังสือในกระเป๋า: ชี้แล้วเด้งขึ้น */
+.bk,.bk:hover{color:inherit;text-decoration:none}
+.bk{-webkit-tap-highlight-color:transparent}
+.bk .cv{transform:rotate(var(--r));transition:transform .28s cubic-bezier(.2,.8,.3,1.2)}
+.bk:hover .cv,.bk:focus-visible .cv{transform:translateY(-26px) rotate(0deg)}
+.bk:active .cv{transform:translateY(-40px) rotate(0deg)}
+.bk:focus-visible{outline:3px solid #1e4fa3;outline-offset:8px;border-radius:12px}
+canvas:focus-visible{outline:3px solid #ffd23f;outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){.bk .cv{transition:none}}
