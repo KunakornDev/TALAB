@@ -1,4 +1,4 @@
-/* ตู้เสื้อผ้าของหุ่น 3 มิติ: ทะเลทราย / อวกาศ / อัศวิน
+/* ตู้เสื้อผ้าของหุ่น 3 มิติ: ทะเลทราย / อวกาศ / อัศวิน / นักเวท
    ทุกชิ้นสร้างจากสูตรในไฟล์นี้ ไม่มีไฟล์ภาพหรือโมเดลเพิ่ม
    อยากเปลี่ยนสีชุด: แก้รหัสสีที่ขึ้นต้นด้วย # ในแต่ละชุด */
 window.BUDDY_OUTFITS = (function () {
@@ -72,18 +72,28 @@ window.BUDDY_OUTFITS = (function () {
     k.grid(20, 44, (u, v) => { const w = mix(0.10, 0.36, ss(0, 0.45, v)); return [-(0.84 + 0.22 * ss(0, 0.6, v)) - (u - 0.5) * w, mix(0.02, -1.80, v), -0.30 + 0.20 * v + 0.045 * cos(u * 13 + v * 2) + 0.12 * (u - 0.5)]; }, { b: (u, v) => [1, 0, ss(0.35, 1, v)], c: (u, v) => (v > 0.84 && v < 0.88 || v > 0.92 && v < 0.96 ? rust : tint(cream, '#c9a468', 0.45 - 0.45 * cos(u * 13 + v * 2 + PI))), f: (u, v) => pow(v, 1.3) * 0.75 });
     fennec(k); };
 
-  /* จิ้งจอกทะเลทรายตัวจิ๋วบนไหล่ */
-  const fennec = (k) => {
-    const fur = '#edbd78', cream = '#fff4df', dark = '#4a2d1b', BODY = 8, HEAD = 9, TAIL = 10, EL = 11, ER = 12;
+  /* สัตว์ตัวจิ๋วบนไหล่: จิ้งจอกทะเลทราย กับลูกแมวนักเวท ใช้โครงเดียวกัน ต่างกันที่สี หู ตา หาง */
+  const critter = (k, o) => {
+    const { fur, cream, dark, cat } = o, BODY = 8, HEAD = 9, TAIL = 10, EL = 11, ER = 12, EYE = 13;
     k.ball([0, 0.22, 0], [0.19, 0.25, 0.17], { b: BODY, c: (u, v, q) => tint(fur, cream, ss(0.05, 0.12, q[2] - abs(q[0]) * 0.8)), bend: (q) => [q[0] * (1 - 0.35 * ss(0, 0.25, q[1])), q[1], q[2]] });
     [-1, 1].forEach((s) => { k.tube(10, 10, (t) => [s * 0.085, 0.24 * (1 - t), 0.12 + 0.03 * t], (q, t) => [0.045, 0.045], { cap: 1, up: [0, 0, 1], b: BODY, c: (u, t) => (t > 0.8 ? cream : fur) }); k.ball([s * 0.085, 0.02, 0.17], [0.05, 0.035, 0.07], { b: BODY, c: cream, k: 8 }); });
-    k.tube(28, 16, (t) => [0.10 + 0.30 * sin(t * 2.2), 0.05 + 0.34 * t * t, -0.10 - 0.06 * t], (q, t) => { const r = 0.03 + 0.085 * pow(sin(PI * pow(t, 0.8)), 0.7) * (t < 0.99 ? 1 : 0.4); return [r, r]; }, { cap: 1, up: [0, 0, 1], b: TAIL, c: (u, t) => (t > 0.80 ? dark : t > 0.74 ? '#a06a3a' : fur) });
+    if (cat) k.tube(34, 12, (t) => [0.10 + 0.34 * sin(t * 1.7), 0.04 + 0.62 * t * t, -0.10 - 0.05 * t + 0.05 * sin(t * 6)], (q, t) => { const r = 0.042 * (t < 0.98 ? 1 : 0.6); return [r, r]; }, { cap: 1, up: [0, 0, 1], b: TAIL, c: (u, t) => (t > 0.82 ? cream : t % 0.2 > 0.13 ? dark : fur) });
+    else k.tube(28, 16, (t) => [0.10 + 0.30 * sin(t * 2.2), 0.05 + 0.34 * t * t, -0.10 - 0.06 * t], (q, t) => { const r = 0.03 + 0.085 * pow(sin(PI * pow(t, 0.8)), 0.7) * (t < 0.99 ? 1 : 0.4); return [r, r]; }, { cap: 1, up: [0, 0, 1], b: TAIL, c: (u, t) => (t > 0.80 ? dark : t > 0.74 ? '#a06a3a' : fur) });
     // หัว
-    k.ball([0, 0, 0], [0.225, 0.185, 0.19], { b: HEAD, k: 26, c: (u, v, q) => tint(fur, cream, max(ss(0.02, 0.07, abs(q[0]) * 0.55 - q[1] - 0.045) * ss(0, 0.08, q[2]), 0)), bend: (q) => { const f = ss(0.05, 0.19, q[2]); return [q[0] * (1 - 0.5 * f * ss(0.03, -0.12, q[1] - 0.03)), q[1] * (1 - 0.15 * f), q[2] + 0.115 * f * exp(-pow(q[0] / 0.09, 2) - pow((q[1] + 0.055) / 0.075, 2))]; } });
-    k.ball([0, -0.040, 0.300], [0.032, 0.025, 0.024], { b: HEAD, m: GLOSS, c: '#1c1214', k: 8 });
-    [-1, 1].forEach((s) => { k.ball([s * 0.092, 0.022, 0.168], [0.036, 0.042, 0.024], { b: HEAD, m: GLOSS, c: '#1a0f0c', k: 10 }); k.ball([s * 0.092 + 0.012, 0.040, 0.190], [0.011, 0.012, 0.006], { b: HEAD, m: WHITE, c: '#ffffff', k: 6 });
-      const ear = (inn) => (u, v) => { const w = 0.125 * pow(sin(PI * mix(0.24, 1, v)), 0.75) * (inn ? 0.70 : 1), a = (u - 0.5) * 2; return [a * w, v * (inn ? 0.36 : 0.42), (inn ? 0.012 : 0) - 0.055 * (1 - a * a) * (1 - v) + (inn ? 0.012 : 0)]; }, B = s > 0 ? EL : ER;
-      k.grid(14, 18, ear(0), { b: B, c: (u, v) => tint(fur, '#a96f38', ss(0.75, 1, v)) }); k.grid(12, 16, ear(1), { b: B, c: (u, v) => tint('#f7b8a4', cream, ss(0.55, 0.9, abs(u - 0.5) * 2)) }); }); };
+    const len = cat ? 0.050 : 0.115; k.ball([0, 0, 0], [0.225, 0.185, 0.19], { b: HEAD, k: 26, c: (u, v, q) => { const m = max(ss(0.02, 0.07, abs(q[0]) * (cat ? 0.9 : 0.55) - q[1] - (cat ? 0.03 : 0.045) - (cat ? abs(q[0]) * 0.8 : 0)) * ss(0, 0.08, q[2]), 0), st = cat && q[1] > 0.10 && q[2] > -0.05 && (abs(q[0]) < 0.014 || abs(abs(q[0]) - 0.055) < 0.011) ? 1 : 0; return st ? dark : tint(fur, cream, m); }, bend: (q) => { const f = ss(0.05, 0.19, q[2]); return [q[0] * (1 - 0.5 * f * ss(0.03, -0.12, q[1] - 0.03)), q[1] * (1 - 0.15 * f), q[2] + len * f * exp(-pow(q[0] / 0.09, 2) - pow((q[1] + 0.055) / 0.075, 2))]; } });
+    k.ball([0, cat ? -0.030 : -0.040, 0.185 + len], [cat ? 0.022 : 0.032, cat ? 0.016 : 0.025, cat ? 0.016 : 0.024], { b: HEAD, m: GLOSS, c: cat ? '#f58fa6' : '#1c1214', k: 8 });
+    [-1, 1].forEach((s) => {
+      if (cat) { k.ball([s * 0.098, 0.020, 0.158], [0.050, 0.055, 0.034], { b: EYE, m: GLOSS, c: '#ffd34a', k: 14 }); k.ball([s * 0.094, 0.018, 0.180], [0.024, 0.044, 0.018], { b: EYE, m: GLOSS, c: '#1a1024', k: 10 }); [-1, 0, 1].forEach((i) => k.tube(6, 5, (t) => [s * (0.075 + 0.15 * t), -0.055 + i * 0.022 + i * 0.022 * t, 0.195 - 0.07 * t], () => [0.0045, 0.0045], { cap: 1, up: [0, 1, 0], b: HEAD, c: '#ffffff' })); }
+      else k.ball([s * 0.092, 0.022, 0.168], [0.036, 0.042, 0.024], { b: EYE, m: GLOSS, c: '#1a0f0c', k: 10 });
+      k.ball([s * 0.092 + 0.012, 0.042, cat ? 0.198 : 0.190], [0.011, 0.012, 0.006], { b: EYE, m: WHITE, c: '#ffffff', k: 6 });
+      const H = cat ? 0.20 : 0.42, W0 = cat ? 0.115 : 0.125, ear = (inn) => (u, v) => { const w = (cat ? W0 * pow(1 - v, 0.85) * 0.95 + 0.004 : W0 * pow(sin(PI * mix(0.24, 1, v)), 0.75)) * (inn ? 0.70 : 1), a = (u - 0.5) * 2; return [a * w, v * H * (inn ? 0.86 : 1), (inn ? 0.024 : 0) - 0.055 * (1 - a * a) * (1 - v)]; }, B = s > 0 ? EL : ER;
+      k.grid(14, 18, ear(0), { b: B, c: (u, v) => tint(fur, cat ? dark : '#a96f38', ss(0.75, 1, v)) }); k.grid(12, 16, ear(1), { b: B, c: (u, v) => tint('#f7b8a4', cream, ss(0.55, 0.9, abs(u - 0.5) * 2)) }); }); };
+  const fennec = (k) => critter(k, { fur: '#edbd78', cream: '#fff4df', dark: '#4a2d1b' });
+  const kitten = (k) => { critter(k, { fur: '#c3b4e6', cream: '#fffaff', dark: '#8a76c4', cat: 1 });
+    // หมวกใบจิ๋วกับปลอกคอกระพรวน
+    const H = 9; k.grid(28, 4, (u, v) => { const a = u * TAU, r = mix(0.05, 0.150, v); return [r * sin(a) + 0.02, 0.170 - 0.012 * v, r * 0.9 * cos(a) - 0.02]; }, { b: H, c: (u, v) => (v > 0.8 ? '#ffd23f' : '#7b3fae'), flip: 1 });
+    k.tube(20, 14, (t) => [0.02 + 0.07 * pow(t, 2.4), 0.165 + 0.20 * t - 0.03 * pow(t, 5), -0.02 - 0.03 * t], (a, t) => { const r = 0.088 * pow(1 - t, 1.05) + 0.010; return [r, r]; }, { cap: 1, up: [0, 0, 1], b: H, c: (u, t) => (t < 0.20 ? '#ffd23f' : '#7b3fae') }); k.ball([0.092, 0.335, -0.05], [0.026, 0.026, 0.026], { b: H, m: GLOSS, c: '#ffd23f', k: 8 });
+    k.tube(30, 8, (t) => { const a = t * TAU; return [0.125 * sin(a), 0.400 - 0.02 * cos(a), 0.02 + 0.115 * cos(a)]; }, () => [0.020, 0.020], { loop: 1, b: 8, m: GLOSS, c: '#ff6f91' }); k.ball([0, 0.372, 0.150], [0.034, 0.034, 0.034], { b: 8, m: METAL, c: '#ffcf4a', k: 10 }); };
 
   /* ================= 2. นักบินอวกาศ ================= */
   const space = (k) => {
@@ -157,14 +167,15 @@ window.BUDDY_OUTFITS = (function () {
       k.tube(400, 8, path, () => [0.034, 0.034], { loop: 1, up: (t) => unit(sub(path(t), [0, -0.3, -0.1])), b: 1, m: METAL, c: gold }); }
     // กระบังหน้าที่ยกขึ้น
     const vis = (u, v) => { const a = (u - 0.5) * 2.36, n = 1 - abs(u - 0.5) * 2, f = mix(0.36 + 0.14 * (1 - n), 0.78 + 0.02 * n, v); return helm(a, f, 0.050 + 0.10 * pow(n, 1.4) * (1 - 0.55 * v)); };
-    k.grid(64, 16, vis, { b: 1, m: METAL, c: (u, v) => { const s = (v > 0.30 && v < 0.42 || v > 0.56 && v < 0.68) && abs(u - 0.5) > 0.04 && abs(u - 0.5) < 0.33; return s ? '#1a2030' : '#e4e9f2'; } });
-    [0, 1].forEach((e) => k.tube(60, 8, (t) => vis(t, e), () => [0.026, 0.026], { cap: 1, up: [0, 0, 1], b: 1, m: METAL, c: gold }));
+    k.grid(64, 16, vis, { b: 16, m: METAL, c: (u, v) => { const s = (v > 0.30 && v < 0.42 || v > 0.56 && v < 0.68) && abs(u - 0.5) > 0.04 && abs(u - 0.5) < 0.33; return s ? '#1a2030' : '#e4e9f2'; } });
+    [0, 1].forEach((e) => k.tube(60, 8, (t) => vis(t, e), () => [0.026, 0.026], { cap: 1, up: [0, 0, 1], b: 16, m: METAL, c: gold }));
     k.both(() => k.ball(helm(1.20, 0.30, 0.07), [0.07, 0.10, 0.10], { b: 1, m: METAL, c: gold, k: 12 }));
     // พู่ขนนกสีแดง
     k.tube(10, 14, (t) => [0, mix(0.84, 1.00, t), -0.16], (a, t) => [0.085 - 0.03 * t, 0.085 - 0.03 * t], { cap: 1, up: [0, 0, 1], b: 1, m: METAL, c: gold });
     [[0.95, 0.42, 0.30, 0], [0.55, 0.50, 0.55, 1], [-0.10, 0.44, 0.80, 2], [-0.55, 0.32, 0.62, 3]].forEach(([dx, h, l, n]) => { const P = (t) => [dx * pow(t, 1.25), 0.95 + h * sin(t * 2.75) * (1 - 0.12 * t) - 0.10 * t * t, -0.16 - l * t * t];
       k.tube(44, 20, P, (a, t) => { const r = 0.035 + 0.165 * pow(sin(PI * mix(0.06, 0.97, pow(t, 0.75))), 0.75), e = 1 + 0.035 * cos(t * 70) * pow(abs(cos(a)), 3); return [r * 1.2 * e, r * 0.55]; }, { cap: 1, up: (t) => unit([0.15 + 0.3 * t, 1 - t * 0.6, 0.55]), b: 1, c: (u, t) => { const x = abs(cos(u * TAU)); return tint(tint(n % 2 ? '#d62a3a' : '#f04a57', wine, 0.28 + 0.16 * cos(t * 70 - x * 4) + 0.25 * x * x), '#ffb3a8', x < 0.10 ? 0.45 : 0); }, f: (t) => 0.38 * t * t }); });
-    dragon(k); sword(k); };
+    dragon(k); sword(k);
+    k.ball([0, 0, 0], [0.125, 0.150, 0.125], { b: 17, m: 14, e: 0.55, k: 16, c: '#fff8f2' }); };
 
   /* ลูกมังกรเกาะไหล่ */
   const dragon = (k) => { const g = '#6fc24a', dk = '#3d8a35', be = '#ffe08a', ho = '#fff3d0', BODY = 8, HEAD = 9, WL = 10, WR = 11;
@@ -175,7 +186,7 @@ window.BUDDY_OUTFITS = (function () {
     // หัว
     k.ball([0, 0, 0], [0.205, 0.185, 0.19], { b: HEAD, m: GLOSS, k: 24, c: (u, v, q) => tint(g, be, ss(0.03, 0.07, -q[1] - 0.05 + 0.25 * (q[2] - 0.19))), bend: (q) => { const f = ss(0.02, 0.18, q[2]); return [q[0] * (1 - 0.10 * f), q[1] - 0.02 * f, q[2] + 0.13 * f * exp(-pow(q[0] / 0.13, 4) - pow((q[1] + 0.05) / 0.085, 4))]; } });
     [-1, 1].forEach((s) => { k.ball([s * 0.045, -0.030, 0.318], [0.013, 0.010, 0.010], { b: HEAD, m: GLOSS, c: '#24501f', k: 6 });
-      k.ball([s * 0.105, 0.052, 0.140], [0.052, 0.060, 0.042], { b: HEAD, m: GLOSS, c: '#fff7dd', k: 12 }); k.ball([s * 0.105 - s * 0.006, 0.050, 0.170], [0.028, 0.042, 0.020], { b: HEAD, m: GLOSS, c: '#1d1420', k: 10 }); k.ball([s * 0.105 + 0.010, 0.072, 0.188], [0.011, 0.012, 0.006], { b: HEAD, m: WHITE, c: '#fff', k: 6 });
+      k.ball([s * 0.105, 0.052, 0.140], [0.052, 0.060, 0.042], { b: 14, m: GLOSS, c: '#fff7dd', k: 12 }); k.ball([s * 0.105 - s * 0.006, 0.050, 0.170], [0.028, 0.042, 0.020], { b: 14, m: GLOSS, c: '#1d1420', k: 10 }); k.ball([s * 0.105 + 0.010, 0.072, 0.188], [0.011, 0.012, 0.006], { b: 14, m: WHITE, c: '#fff', k: 6 });
       k.tube(14, 10, (t) => [s * (0.10 + 0.07 * t), 0.13 + 0.20 * t, -0.04 - 0.10 * t * t], (q, t) => [0.034 * (1 - t) + 0.005, 0.034 * (1 - t) + 0.005], { cap: 1, up: [0, 0, 1], b: HEAD, m: GLOSS, c: (u, t) => tint('#e9c77c', ho, t) }); });
     for (let i = 0; i < 4; i++) k.ball([0, 0.19 - 0.05 * i, 0.03 - 0.075 * i], [0.018, 0.055 - 0.006 * i, 0.040], { b: HEAD, m: GLOSS, c: dk, k: 8 });
     // ปีก
@@ -186,7 +197,42 @@ window.BUDDY_OUTFITS = (function () {
     k.tube(24, 12, (t) => add(o, [0, mix(-0.17, 0.17, t), 0]), (a, t) => { const r = 0.046 + 0.007 * cos(t * 75); return [r, r]; }, { cap: 1, up: [0, 0, 1], b: B, c: (u, t) => (cos(t * 75) > -0.3 ? '#9c1b2a' : '#5f0f19') });
     k.ball(add(o, [0, -0.235, 0]), [0.075, 0.075, 0.075], { b: B, m: METAL, c: gold, k: 12 }); k.ball(add(o, [0, 0.215, 0]), [0.075, 0.055, 0.075], { b: B, m: METAL, c: gold, k: 12 });
     k.tube(30, 10, (t) => add(o, [0, 0.215 + 0.10 * pow(abs(t - 0.5) * 2, 2), (t - 0.5) * 0.66]), (a, t) => { const r = 0.034 + 0.022 * pow(abs(t - 0.5) * 2, 8); return [r, r]; }, { cap: 1, up: [0, 1, 0], b: B, m: METAL, c: gold });
-    k.grid(8, 30, (u, v) => { const a = u * TAU, w = 0.098 * (v > 0.86 ? sqrt(max(0, (1 - v) / 0.14)) : 1), q = [[1, 0], [0.30, 0.022], [0, 0.014], [-0.30, 0.022], [-1, 0], [-0.30, -0.022], [0, -0.014], [0.30, -0.022], [1, 0]][Math.round(u * 8)]; return add(o, [q[1] * (v > 0.86 ? w / 0.098 : 1), 0.25 + 1.62 * v, q[0] * w]); }, { b: B, m: METAL, c: '#eef3fb' }); };
+    k.grid(8, 30, (u, v) => { const a = u * TAU, w = 0.098 * (v > 0.86 ? sqrt(max(0, (1 - v) / 0.14)) : 1), q = [[1, 0], [0.30, 0.022], [0, 0.014], [-0.30, 0.022], [-1, 0], [-0.30, -0.022], [0, -0.014], [0.30, -0.022], [1, 0]][Math.round(u * 8)]; return add(o, [q[1] * (v > 0.86 ? w / 0.098 : 1), 0.25 + 1.62 * v, q[0] * w]); }, { b: B, m: GLOSS, flip: 1, c: (u, v) => (v > 0.05 && v < 0.80 && Math.round(u * 8) % 4 === 2 ? '#a9b6cb' : '#e3e9f3') }); };
+
+  /* ================= 4. นักเวท ================= */
+  const wizard = (k) => {
+    const plum = '#8446b8', deep = '#4d2480', gold = '#ffc93c', teal = '#25b7a6', wood = '#8a5a34';
+    cape(k, { c: '#6a35a0', edge: gold, w0: 0.92, w1: 2.12 });
+    /* a flat star lying on a surface: C centre, N facing */
+    const star = (C, N, R, o) => { const n = unit(N), x = unit(cross([0, 1, 0], n)), y = cross(n, x), P = o.p || 5; k.grid(P * 8, 3, (u, v) => { const a = u * TAU + (o.r || 0), w = abs(((u * P) % 1) * 2 - 1), q = v * R * mix(0.42, 1, pow(w, 1.25)); return add(C, add(mul(x, q * sin(a)), add(mul(y, q * cos(a)), mul(n, (o.h || 0.02) * (1 - v * v))))); }, { b: o.b === undefined ? 1 : o.b, m: o.m || METAL, c: o.c || gold }); };
+    // ปกคอหยักเป็นแฉก
+    k.grid(200, 14, (u, v) => { const a = u * TAU, z = pow(0.5 + 0.5 * cos(a * 11), 0.8), L = mix(0.70, 1, z), q = v * L, f = (1 + cos(a)) / 2; return [mix(0.52, 1.12, q) * sin(a), mix(-1.38, -2.04 - 0.10 * f, pow(q, 1.35)) - 0.10 * f, -0.10 + mix(0.52, 0.80, pow(q, 0.7)) * cos(a) + 0.05 * q * f]; }, { b: 0, c: (u, v) => (v > 0.93 ? gold : v < 0.10 ? gold : tint(teal, '#157a78', 0.5 - 0.5 * cos(u * TAU * 11))) });
+    for (let i = 0; i < 11; i++) { const a = i / 11 * TAU, f = (1 + cos(a)) / 2; if (cos(a) > -0.6) k.ball([1.12 * sin(a), -2.06 - 0.20 * f, -0.10 + 0.80 * cos(a) + 0.05 * f], [0.045, 0.045, 0.045], { b: 0, m: METAL, c: gold, k: 8 }); }
+    k.tube(80, 10, (t) => { const a = t * TAU, f = (1 + cos(a)) / 2; return [0.51 * sin(a), -1.37 - 0.10 * f, -0.10 + 0.51 * cos(a)]; }, () => [0.060, 0.060], { loop: 1, b: 0, c: tint(plum, deep, 0.2) });
+    star([0, -1.72, 0.66], [0, 0.25, 1], 0.165, { b: 0, h: 0.05 }); k.ball([0, -1.72, 0.70], [0.062, 0.062, 0.045], { b: 0, m: GLOSS, c: '#ff5fa2', k: 10 });
+    // ขวดยาห้อยเชือก
+    const V = [-0.44, -2.86, 0.62]; k.tube(26, 6, (t) => [mix(-0.40, V[0], t), mix(-2.16, V[1] + 0.20, t), mix(0.56, V[2], t)], () => [0.013, 0.013], { b: 0, up: [0, 0, 1], c: '#e8d2a0' });
+    k.ball(V, [0.135, 0.135, 0.125], { b: 0, m: GLOSS, k: 16, c: (u, v, q) => (q[1] > V[1] + 0.045 ? '#e8e4ff' : '#ff6fb0') }); k.tube(6, 12, (t) => [V[0], V[1] + mix(0.11, 0.19, t), V[2]], () => [0.048, 0.048], { cap: 1, up: [0, 0, 1], b: 0, m: GLOSS, c: (u, t) => (t > 0.45 ? '#b98350' : '#e8e4ff') }); k.ball(add(V, [-0.045, 0.035, 0.108]), [0.020, 0.034, 0.012], { b: 0, m: WHITE, c: '#ffffff', k: 6 });
+    // แขนเสื้อบาน
+    k.both(() => { const E = [1.165, -3.4, -0.2], W = [1.235, -4.2, 0.55], P = (t) => [0, 1, 2].map((i) => mix(E[i], W[i], 0.02 + 0.96 * t)), rr = (a, t) => { const q = 0.26 + 0.20 * pow(t, 1.8) + 0.012 * cos(a * 7) * t; return [q, q]; };
+      k.tube(20, 40, P, rr, { up: [1, 0, 0], b: 3, c: (u, t) => (t > 0.90 ? gold : t > 0.80 && t < 0.84 ? gold : dim(plum, 0.90 + 0.10 * cos(u * TAU * 7))) }); k.tube(12, 40, P, (a, t) => rr(a, t).map((q) => q - 0.022), { up: [1, 0, 0], b: 3, flip: 1, c: teal }); });
+    // หมวก: ปีก ตัวหมวกปลายพับ แถบผ้า ดาว
+    const brim = (a, v) => { const f = cos(a), q = mix(0.86, 1.36, v); return [0.97 * q * sin(a), 0.33 + (f > 0 ? -0.15 : -0.10) * abs(f) * v + 0.055 * sin(a * 3 + 0.6) * v * v + 0.05 * abs(sin(a)) * v, -0.12 + 1.03 * q * cos(a) * (f > 0 ? 0.92 : 1)]; };
+    k.grid(110, 8, (u, v) => brim(u * TAU, v), { b: 1, flip: 1, c: (u, v) => tint(plum, deep, 0.35 * (1 - v)) }); k.grid(110, 8, (u, v) => add(brim(u * TAU, v), [0, -0.030, 0]), { b: 1, c: '#5b2c8c' });
+    k.tube(140, 8, (t) => brim(t * TAU, 1), () => [0.030, 0.030], { loop: 1, b: 1, m: METAL, c: gold });
+    const cone = (t) => [-0.66 * pow(t, 2.5), 0.31 + 1.34 * t - 0.50 * pow(t, 4.2), -0.12 - 0.14 * pow(t, 2.5)], fat = (a, t) => { const q = (0.93 * pow(1 - t, 1.12) + 0.035) * (1 + 0.045 * sin(t * 34 + cos(a) * 1.4) * ss(0.12, 0.35, t)); return [q * 0.97, q * 1.03]; };
+    k.tube(60, 40, cone, fat, { cap: 1, up: [0, 0, 1], b: 1, c: (u, t) => tint(plum, deep, 0.30 - 0.30 * sin(t * 34 + cos(u * TAU) * 1.4) * ss(0.12, 0.35, t)) });
+    const skin = (a, t, o) => { const c = cone(t), q = fat(a + PI / 2, t); return [c[0] + sin(a) * (q[0] + o), c[1], c[2] + cos(a) * (q[1] + o)]; };
+    k.grid(100, 8, (u, v) => { const a = u * TAU, t = mix(0.015, 0.135, v); return skin(a, t, 0.030 + 0.022 * sin(v * PI)); }, { b: 1, flip: 0, c: (u, v) => (v < 0.14 || v > 0.86 ? gold : teal) });
+    star(skin(0, 0.075, 0.075), [0, 0.2, 1], 0.170, { h: 0.045 });
+    [[-0.55, 0.30, 0.085, 0.3], [0.48, 0.27, 0.070, 0.9], [0.05, 0.40, 0.090, 0.1], [-0.30, 0.52, 0.055, 0.6], [0.55, 0.47, 0.050, 0.2], [1.25, 0.32, 0.080, 0], [-1.35, 0.35, 0.075, 0.5], [2.3, 0.33, 0.085, 0.2], [-2.4, 0.30, 0.070, 0.8], [3.1, 0.42, 0.080, 0.3]].forEach(([a, t, R, q]) => star(skin(a, t, 0.022), [sin(a), 0.55, cos(a)], R, { r: q, m: GLOSS, c: '#ffe07a', h: 0.02 }));
+    { const T = cone(1); k.tube(8, 6, (t) => [T[0] - 0.015, T[1] - 0.02 - 0.14 * t, T[2]], () => [0.009, 0.009], { b: 1, up: [0, 0, 1], m: METAL, c: gold }); [1, -1].forEach((s) => star([T[0] - 0.015, T[1] - 0.25, T[2]], [0, 0, s], 0.105, { h: 0.04 })); }
+    // ไม้เท้าในกรอบของมือ กับคริสตัลลอยได้
+    const o = [0.30, 0, 0.13]; k.tube(70, 12, (t) => { const y = mix(-1.5, 1.18, t), g = ss(0.80, 1, t); return add(o, [0.030 * sin(y * 5) * (1 - g), y, 0.022 * cos(y * 6.5) * (1 - g)]); }, (a, t) => { const q = 0.048 + 0.010 * sin(t * 31) + 0.006 * cos(a * 3 + t * 20) + 0.020 * ss(0.85, 1, t); return [q, q]; }, { cap: 1, up: [0, 0, 1], b: 14, c: (u, t) => tint(wood, '#5b371d', 0.5 + 0.5 * cos(u * TAU * 3 + t * 20)) });
+    [0, 1, 2].forEach((i) => { const h = i / 3 * TAU + 0.5; k.tube(26, 8, (t) => { const q = 0.03 + 0.185 * sin(t * 2.75); return add(o, [q * sin(h), 1.14 + 0.44 * t, q * cos(h)]); }, (a, t) => { const q = 0.034 * (1 - t * 0.75); return [q, q]; }, { cap: 1, up: [0, 0, 1], b: 14, c: wood }); });
+    k.tube(20, 8, (t) => { const a = t * TAU; return add(o, [0.072 * sin(a), 1.12, 0.072 * cos(a)]); }, () => [0.022, 0.022], { loop: 1, b: 14, m: METAL, c: gold });
+    k.grid(6, 2, (u, v) => { const a = u * TAU, q = v === 0.5 ? 0.105 : 0; return [q * sin(a), (v - 0.5) * 0.40, q * cos(a)]; }, { b: 15, m: GLOW, c: (u, v) => (v > 0.5 ? '#e6fffb' : v < 0.5 ? '#2fd6e8' : (Math.round(u * 6) % 2 ? '#7df3f0' : '#b8fff4')) });
+    kitten(k); };
 
   /* ---- soft contact shadows, worked out once per outfit on a coarse grid ---- */
   const N3 = [56, 90, 46], LO = [-2, -4.7, -1.7], CELL = 0.07, cell = (x, y, z) => { const i = ((x - LO[0]) / CELL) | 0, j = ((y - LO[1]) / CELL) | 0, l = ((z - LO[2]) / CELL) | 0; return i < 0 || j < 0 || l < 0 || i >= N3[0] || j >= N3[1] || l >= N3[2] ? -1 : i + N3[0] * (j + N3[1] * l); };
@@ -197,7 +243,7 @@ window.BUDDY_OUTFITS = (function () {
   /* builds one outfit; body = {p, n, b, count} is the undressed figure */
   const build = (make, body) => {
     const k = kit(); make(k); const n = k.p.length / 3, mine = new Uint8Array(N3[0] * N3[1] * N3[2]);
-    const worn = (i) => { const b = k.b[i * 4]; return b < 8; }, mark = (V, x, y, z) => { const c = cell(x, y, z); if (c >= 0) V[c] = 1; };
+    const worn = (i) => { const b = k.b[i * 4]; return b < 8 || b === 16; }, mark = (V, x, y, z) => { const c = cell(x, y, z); if (c >= 0) V[c] = 1; };
     for (let i = 0; i < k.o || (!k.o && i < k.i.length); i += 3) { const [a, b, c] = [k.i[i], k.i[i + 1], k.i[i + 2]]; if (!worn(a)) continue; for (const [u, v] of [[0, 0], [1, 0], [0, 1], [0.34, 0.33], [0.5, 0.5], [0.5, 0], [0, 0.5]]) mark(mine, ...[0, 1, 2].map((q) => k.p[a * 3 + q] * (1 - u - v) + k.p[b * 3 + q] * u + k.p[c * 3 + q] * v)); }
     const all = mine.slice(), on = (b) => b < 8 || b > 14 && b < 21 || b === 30; for (let i = 0; i < body.count; i++) if (on(body.b[i * 4])) mark(all, body.p[i * 3], body.p[i * 3 + 1], body.p[i * 3 + 2]);
     const sh = new Float32Array(n).fill(1), lit = (i) => worn(i) && k.n[i * 4 + 3] !== GLOW && k.n[i * 4 + 3] !== DOME;
@@ -207,5 +253,5 @@ window.BUDDY_OUTFITS = (function () {
     smooth(sb, body.i, 4); const ao = new Uint8Array(body.count); for (let i = 0; i < body.count; i++) { const f = body.b[i * 4] === 1 || body.b[i * 4] === 30; ao[i] = 255 * (f ? 0.52 + 0.48 * sb[i] : sb[i]); } // the face only gets a light shadow
     return { p: new Float32Array(k.p), n: new Int8Array(k.n), c: new Uint8ClampedArray(k.c), b: new Uint8Array(k.b), i: new Uint16Array(k.i), o: k.o || k.i.length, t: k.i.length, ao, count: n }; };
 
-  return { build, list: [null, desert, space, knight] };
+  return { build, list: [null, desert, space, knight, wizard] };
 })();
