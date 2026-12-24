@@ -53,11 +53,12 @@ canvas:focus-visible{outline:3px solid #ffd23f;outline-offset:-4px}
 /* ภาพโต๊ะตอนของชิ้นนั้นลอยขึ้นไป + ชั้นวาดอนิเมชัน (desk.js) */
 .under{position:absolute;visibility:hidden}
 .room .under img{width:100%;height:100%}
-.lift-cube .under-cube,.lift-lp .under-lp{visibility:visible}
-.under-cube{left:82.167%;top:61.719%;width:13.0%;height:13.802%}.under-lp{left:0.0%;top:46.224%;width:46.833%;height:34.375%}
-@media (min-width:700px){.under-cube{left:68.5%;top:62.129%;width:8.958%;height:14.841%}.under-lp{left:9.083%;top:42.272%;width:35.25%;height:39.713%}}
+.lift-cube .under-cube,.lift-lp .under-lp,.lift-tank .under-tank{visibility:visible}
+.fish{position:absolute}.lift-tank .fish{visibility:hidden}
+.under-cube{left:82.167%;top:61.719%;width:13.0%;height:13.802%}.under-lp{left:0.0%;top:46.224%;width:46.833%;height:34.375%}.under-tank{left:5.167%;top:9.635%;width:25.167%;height:44.922%}.fish{left:5.0%;top:7.812%;width:25.833%;height:48.177%}
+@media (min-width:700px){.under-cube{left:68.5%;top:62.129%;width:8.958%;height:14.841%}.under-lp{left:9.083%;top:42.272%;width:35.25%;height:39.713%}.under-tank{left:14.458%;top:4.913%;width:17.708%;height:50.563%}.fish{left:13.958%;top:2.559%;width:18.583%;height:54.555%}}
 .lift-stage{position:fixed;left:0;top:0;z-index:60;cursor:pointer;touch-action:none}
 
 /* ตำแหน่งของบนภาพ (มือถือ แล้วจอกว้าง) */
-.s-lp{left:1.8%;top:47.2%;width:37.4%;height:29.6%}.s-pc{left:44.9%;top:32.7%;width:26.1%;height:35.9%}.s-hsk{left:74.8%;top:25.9%;width:11.1%;height:34.6%}.s-hsk2{left:76.9%;top:61.7%;width:19.6%;height:20.2%}.s-cube{left:86.9%;top:62.9%;width:7.5%;height:11.4%}.steam{left:66.8%;top:38.9%;width:7.6%;height:23.8%}
-@media (min-width:700px){.fx-m{display:none}.fx-w{display:block}.s-lp{left:12.2%;top:47.3%;width:26.1%;height:30.9%}.s-pc{left:42.7%;top:30.9%;width:18.3%;height:39.4%}.s-hsk{left:64.9%;top:23.3%;width:7.4%;height:39.0%}.s-hsk2{left:64.4%;top:63.2%;width:13.7%;height:20.2%}.s-cube{left:71.7%;top:63.3%;width:5.0%;height:12.0%}.steam{left:57.6%;top:36.7%;width:5.4%;height:25.4%}}
+.s-lp{left:1.8%;top:47.2%;width:37.4%;height:29.6%}.s-tank{left:5.5%;top:9.896%;width:24.0%;height:41.927%}.s-pc{left:44.9%;top:32.7%;width:26.1%;height:35.9%}.s-hsk{left:74.8%;top:25.9%;width:11.1%;height:34.6%}.s-hsk2{left:76.9%;top:61.7%;width:19.6%;height:20.2%}.s-cube{left:86.9%;top:62.9%;width:7.5%;height:11.4%}.steam{left:66.8%;top:38.9%;width:7.6%;height:23.8%}
+@media (min-width:700px){.fx-m{display:none}.fx-w{display:block}.s-lp{left:12.2%;top:47.3%;width:26.1%;height:30.9%}.s-tank{left:14.583%;top:5.118%;width:17.0%;height:47.288%}.s-pc{left:42.7%;top:30.9%;width:18.3%;height:39.4%}.s-hsk{left:64.9%;top:23.3%;width:7.4%;height:39.0%}.s-hsk2{left:64.4%;top:63.2%;width:13.7%;height:20.2%}.s-cube{left:71.7%;top:63.3%;width:5.0%;height:12.0%}.steam{left:57.6%;top:36.7%;width:5.4%;height:25.4%}}

@@ -1,6 +1,7 @@
 /* ของบนโต๊ะที่แตะแล้วลอยขึ้นมาก่อนเข้าเว็บ (รวมไม่ถึง 3 วินาที)
    - รูบิค: ลอยขึ้น หมุนๆ บิด 3 ที แล้วเปิดลิงก์
    - เครื่องเล่นแผ่นเสียง: ลอยขึ้น โยกเบาๆ มีโน้ตออกมา แล้วเปิดลิงก์
+   - ตู้ปลา: ปลาว่ายเบาๆ ตลอด แตะแล้วตู้เด้งขึ้นมา แล้วเปิดลิงก์
    ลิงก์อยู่ที่ href ใน index.html / แตะซ้ำ = ข้ามไปที่เว็บเลย */
 (function(){
 'use strict';
@@ -107,13 +108,48 @@ function lpAct(o){
       note(g,o.cx+w*(-.06+side*sp*(.35+a))+Math.sin(a*6+i)*w*.025,y-w*.10-a*w*.52,w/24*(.075+.05*a)*(1+.25*((i*5)%3)/2),.22*Math.sin(a*5+i*2),INK[i%4],Math.min(1,a*7)*clamp((1-a)*3))}
   }}
 
-[['.s-cube','lift-cube',cubeAct],['.s-lp','lift-lp',lpAct]].forEach(function(d){
+/* ---- ตู้ปลา ---- */
+var TANK={"m":{"src":"desk-tank.webp?v=1","W":1200,"H":768,"box":[60,60,310,370],"crop":[0.0172,0.04505,0.95269,0.91802]},"w":{"src":"desk-wide-tank.webp?v=1","W":2400,"H":977,"box":[335,25,446,533],"crop":[0.03333,0.04955,0.93978,0.91441]}};
+var fishPic=new Image();fishPic.src='desk-fish.webp?v=1';
+// แถวในภาพ (0 การ์ตูน, 1 แกรมมา, 2 ไฟร์ฟิช), ขนาด, ที่อยู่ x y, ว่ายไปมา x y (สัดส่วนของตู้), ความเร็ว, จังหวะเริ่ม
+var FISH=[[1,.180,.425,.405,.050,.008,.50,2.2],[0,.165,.640,.365,.060,.012,.42,.6],[2,.185,.515,.765,.035,.008,.33,4.0],[0,.215,.655,.535,.060,.010,.55,5.2]];
+function swim(g,x,y,w,h,t){ // x y w h = กรอบตู้, t = วินาที
+  if(!fishPic.naturalWidth)return;g.imageSmoothingQuality='high';
+  FISH.forEach(function(f){
+    var a=t*f[6]+f[7],s=f[1]*w/160,d=Math.max(-1,Math.min(1,Math.cos(a)*2.4)),k=Math.floor((t*1.15+f[7])*8)%8;
+    if(Math.abs(d)<.16)d=d<0?-.16:.16;                                  // ตอนกลับตัว
+    g.save();g.translate(x+w*(f[2]+f[4]*Math.sin(a)),y+h*(f[3]+f[5]*Math.sin(t*.9+f[7]*3)));g.scale(-d*s,s);
+    g.drawImage(fishPic,k*200,f[0]*140,200,140,-114,-70,200,140);g.restore()})}
+(function(){ // ปลาในตู้บนโต๊ะ: วาดเฉพาะตอนที่เห็นอยู่บนจอ
+  var c=room.querySelector('.fish'),g=c&&c.getContext('2d'),seen=false,id=0,last=0;if(!g)return;
+  var still=matchMedia('(prefers-reduced-motion:reduce)');
+  function paint(){var r=c.getBoundingClientRect(),q=Math.min(3,devicePixelRatio||1),w=Math.round(r.width*q),h=Math.round(r.height*q);if(!w)return;
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.clearRect(0,0,w,h);swim(g,0,0,w,h,still.matches?1:performance.now()/1000)}
+  function loop(now){id=0;if(!seen)return;if(now-last>30&&!busy){last=now;paint()}if(!still.matches)id=requestAnimationFrame(loop)}
+  function wake(){if(seen&&!id)id=requestAnimationFrame(loop)}
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;wake()}).observe(c);else{seen=true;wake()}
+  fishPic.addEventListener('load',function(){last=0;paint();wake()});addEventListener('resize',function(){last=0;paint();wake()})
+})();
+var tankPic={};
+function tankSprite(z){if(!tankPic[z]){tankPic[z]=new Image();tankPic[z].src=TANK[z].src}return tankPic[z]}
+function tankAct(o){
+  var T=TANK[o.z],im=tankSprite(o.z);if(!im.complete||!im.naturalWidth)return null;
+  var s=o.r.width/T.W,b=T.box,q=T.crop,w0=b[2]*s,h0=b[3]*s,x0=o.r.left+b[0]*s+w0/2,y0=o.r.top+b[1]*s+h0/2,w1=Math.min(o.vw*.86,o.vh*.56,460),y1=o.cy+w1*.02;
+  return function(g,t,e){
+    var u=(t-LIFT*.55)/1000,hop=u>0?Math.exp(-u*4.2)*Math.sin(u*11):0,w=(w0+(w1-w0)*e)*(1+.10*hop),h=w*h0/w0,on=clamp((t-LIFT)/400);
+    var x=x0+(o.cx-x0)*e,y=y0+(y1-y0)*e-Math.sin(Math.PI*clamp(t/LIFT))*34*(1-e)-w1*.05*hop+Math.sin(t/420)*w1*.010*on;
+    if(e>.3)shadow(g,o.cx+w1*.02,y1+w1*.64,w1*.52*(1-.10*hop),(e-.3)/.7);
+    g.save();g.translate(x,y+h*.45);g.rotate(.03*hop);g.scale(1-.05*hop,1+.05*hop);g.translate(-w/2,-h*.95);
+    g.imageSmoothingQuality='high';g.drawImage(im,q[0]*w,q[1]*h,q[2]*w,q[3]*h);swim(g,0,0,w,h,performance.now()/1000);g.restore();
+  }}
+
+[['.s-tank','lift-tank',tankAct],['.s-cube','lift-cube',cubeAct],['.s-lp','lift-lp',lpAct]].forEach(function(d){
   var link=document.querySelector(d[0]);if(!link)return;
   link.addEventListener('click',function(e){
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     e.preventDefault();busy?go():play(link,d[1],d[2]);
   })});
-addEventListener('load',function(){sprite(wide())});addEventListener('resize',function(){sprite(wide())});
+addEventListener('load',function(){sprite(wide());tankSprite(wide())});addEventListener('resize',function(){sprite(wide());tankSprite(wide())});
 addEventListener('pageshow',function(e){if(e.persisted)reset()});                                    // กด Back กลับมา ของวางอยู่ที่เดิม
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&busy&&busy.gone)reset()}); // กลับมาจากแอป Spotify
 addEventListener('keydown',function(e){if(e.key==='Escape'&&busy&&!busy.gone)reset()});
