@@ -55,6 +55,13 @@ canvas:focus-visible{outline:3px solid #ffd23f;outline-offset:-4px}
 #soon button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.steam,.notes{display:none}.spin{animation:none}#soon[open]{animation:none}.gears .cw,.gears .ccw{animation-duration:calc(var(--n)*3s)}}
 
+/* รูบิคที่หมุนได้: ภาพหนังสือตอนรูบิคลอยขึ้น + ชั้นวาด */
+.under-cube{position:absolute;visibility:hidden;left:82.167%;top:61.719%;width:13.0%;height:13.802%}
+.under-cube.on{visibility:visible}
+.room .under-cube img{width:100%;height:100%}
+@media (min-width:700px){.under-cube{left:68.5%;top:62.129%;width:8.958%;height:14.841%}}
+.cube-stage{position:fixed;left:0;top:0;z-index:60;cursor:pointer;touch-action:none}
+
 /* ตำแหน่งของบนภาพ (มือถือ แล้วจอกว้าง) */
 .s-lp{left:1.8%;top:47.2%;width:37.4%;height:29.6%}.notes{left:22.8%;top:28.9%;width:18.7%;height:21.9%}.s-pc{left:44.9%;top:32.7%;width:26.1%;height:35.9%}.s-hsk{left:74.8%;top:25.9%;width:11.1%;height:34.6%}.s-hsk2{left:76.9%;top:61.7%;width:19.6%;height:20.2%}.s-cube{left:86.9%;top:62.9%;width:7.5%;height:11.4%}.steam{left:66.8%;top:38.9%;width:7.6%;height:23.8%}
 @media (min-width:700px){.fx-m{display:none}.fx-w{display:block}.s-lp{left:12.2%;top:47.3%;width:26.1%;height:30.9%}.notes{left:26.9%;top:28.1%;width:13.0%;height:22.9%}.s-pc{left:42.7%;top:30.9%;width:18.3%;height:39.4%}.s-hsk{left:64.9%;top:23.3%;width:7.4%;height:39.0%}.s-hsk2{left:64.4%;top:63.2%;width:13.7%;height:20.2%}.s-cube{left:71.7%;top:63.3%;width:5.0%;height:12.0%}.steam{left:57.6%;top:36.7%;width:5.4%;height:25.4%}}
