@@ -9,7 +9,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>Ta’s Sandbox</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&amp;family=Mitr:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script src="model.js" defer></script>
 <script src="outfits.js?v=3" defer></script>
 <script src="buddy.js?v=5" defer></script>
@@ -141,24 +141,26 @@
 </main>
 
 <!-- ===== โต๊ะงานอดิเรก (ภาพ 3 มิติ) =====
-     ของบนโต๊ะแตะได้ ชิ้นที่ยังไม่มีเว็บ (คอม, HSK): พอเว็บเสร็จ เปลี่ยน href="#" เป็นลิงก์จริง แล้วลบ data-soon="..." ออก -->
+     ของบนโต๊ะแตะได้ ชิ้นที่ยังไม่มีเว็บ (HSK): พอเว็บเสร็จ เปลี่ยน href="#" เป็นลิงก์จริง แล้วลบ data-soon="..." ออก -->
 <section class="room" aria-label="โต๊ะงานอดิเรก">
 <div class="room-in">
 <picture>
-<source media="(min-width: 700px)" srcset="desk-wide.webp?v=6" width="2400" height="977">
-<img src="desk.webp?v=6" width="1200" height="768" alt="โต๊ะทำงานไม้ มีตู้ปลาทะเล เครื่องเล่นแผ่นเสียง โน้ตบุ๊ก แก้วกาแฟ หนังสือ HSK เล่ม 1–6 เรียงกัน และรูบิค">
+<source media="(min-width: 700px)" srcset="desk-wide.webp?v=7" width="2400" height="977">
+<img src="desk.webp?v=7" width="1200" height="768" alt="โต๊ะทำงานไม้ มีตู้ปลาทะเล เครื่องเล่นแผ่นเสียง กล่องฝึกผ่าตัดส่องกล้อง TA LAPCRAFT ต่อภาพขึ้นโน้ตบุ๊กบนแท่นวาง แก้วกาแฟ หนังสือ HSK เล่ม 1–6 เรียงกัน และรูบิค">
 </picture>
 <picture class="under under-cube" aria-hidden="true"><source media="(min-width: 700px)" srcset="desk-wide-under-cube.webp?v=2"><img src="desk-under-cube.webp?v=2" alt=""></picture>
 <svg class="fx fx-m" aria-hidden="true" viewBox="0 0 1200 768"><g transform="matrix(26.97 0 -6.87 11.54 179.96 522.79)"><g class="lbl"><circle r="1.02" fill="#ffd23f"/><path d="M-1.02 0A1.02 1.02 0 0 1 1.02 0Z" fill="#1e4fa3"/><circle r=".42" fill="#fff6df"/></g><circle r=".11" fill="#8fa3c2"/></g></svg><svg class="fx fx-w" aria-hidden="true" viewBox="0 0 2400 977"><g transform="matrix(37.84 0 -9.05 14.25 512.1 675.37)"><g class="lbl"><circle r="1.02" fill="#ffd23f"/><path d="M-1.02 0A1.02 1.02 0 0 1 1.02 0Z" fill="#1e4fa3"/><circle r=".42" fill="#fff6df"/></g><circle r=".11" fill="#8fa3c2"/></g></svg>
 <picture class="under under-lp" aria-hidden="true"><source media="(min-width: 700px)" srcset="desk-wide-under-player.webp?v=3"><img src="desk-under-player.webp?v=3" alt=""></picture>
 <picture class="under under-tank" aria-hidden="true"><source media="(min-width: 700px)" srcset="desk-wide-under-tank.webp?v=2"><img src="desk-under-tank.webp?v=2" alt=""></picture>
+<picture class="under under-lap" aria-hidden="true"><source media="(min-width: 700px)" srcset="desk-wide-under-lap.webp?v=1"><img src="desk-under-lap.webp?v=1" alt=""></picture>
 <canvas class="fish" aria-hidden="true"></canvas>
 <i class="steam" aria-hidden="true"><b></b><b></b><b></b></i>
 <!-- เครื่องเล่นแผ่นเสียง: แตะแล้วลอยขึ้นมามีโน้ตก่อน (desk.js) แล้วเปิดเพลย์ลิสต์ใน href -->
 <a class="spot s-lp" href="https://open.spotify.com/playlist/72dn39BY88oTqGcvOa2dd1" aria-label="เครื่องเล่นแผ่นเสียง เปิดเพลย์ลิสต์บน Spotify"></a>
 <!-- ตู้ปลา: ปลาว่ายเบาๆ อยู่ในตู้ แตะแล้วตู้เด้งขึ้นมาก่อน (desk.js) แล้วเปิดลิงก์ใน href -->
 <a class="spot s-tank" href="https://kunakorndev.github.io/ReefTank/" aria-label="Reef tank"></a>
-<a class="spot s-pc" href="#" data-soon="This page" aria-label="Computer"></a>
+<!-- กล่องฝึกผ่าตัดส่องกล้อง + โน้ตบุ๊กที่ต่อกล้อง: แตะแล้วเด้งขึ้นมา แขนเย็บแผล 2 วินาที (desk.js) แล้วเปิดลิงก์ใน href -->
+<a class="spot s-lap" href="https://kunakorndev.github.io/LAPCRAFT/" aria-label="LAPCRAFT laparoscopic box training"></a>
 <a class="spot s-hsk" href="#" data-soon="HSK Chinese" aria-label="HSK"></a>
 <!-- รูบิค: แตะแล้วลอยขึ้นมาหมุนก่อน (desk.js) แล้วเปิดลิงก์ใน href -->
 <a class="spot s-cube" href="https://kunakorndev.github.io/Rubik/" aria-label="Rubik 3×3"></a>
@@ -207,6 +209,6 @@
   });
 })();
 </script>
-<script src="desk.js?v=4" defer></script>
+<script src="desk.js?v=5" defer></script>
 </body>
 </html>

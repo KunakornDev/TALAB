@@ -1,7 +1,8 @@
-/* ของบนโต๊ะที่แตะแล้วลอยขึ้นมาก่อนเข้าเว็บ (รวมไม่ถึง 3 วินาที)
+/* ของบนโต๊ะที่แตะแล้วลอยขึ้นมาก่อนเข้าเว็บ (รวมราว 3 วินาที)
    - รูบิค: ลอยขึ้น หมุนๆ บิด 3 ที แล้วเปิดลิงก์
    - เครื่องเล่นแผ่นเสียง: ลอยขึ้น โยกเบาๆ มีโน้ตออกมา แล้วเปิดลิงก์
    - ตู้ปลา: ปลาว่ายเบาๆ ตลอด แตะแล้วตู้เด้งขึ้นมา แล้วเปิดลิงก์
+   - กล่องฝึกผ่าตัดส่องกล้อง (LAPCRAFT): เด้งขึ้นมาพร้อมโน้ตบุ๊กที่ต่อกล้อง แขนเย็บแผล 2 วินาที แล้วเปิดลิงก์
    ลิงก์อยู่ที่ href ใน index.html / แตะซ้ำ = ข้ามไปที่เว็บเลย */
 (function(){
 'use strict';
@@ -60,11 +61,11 @@ function play(link,cls,make){
   el.className='lift-stage';el.width=vw*dpr;el.height=vh*dpr;el.style.width=vw+'px';el.style.height=vh+'px';el.setAttribute('aria-hidden','true');el.addEventListener('click',go);
   busy={el:el,cls:cls,href:link.href,gone:false};
   function frame(now){
-    if(!busy)return;t0=t0||now;var t=now-t0,e=io(t/LIFT),fin=clamp((t-END+480)/440);
+    if(!busy)return;t0=t0||now;var t=now-t0,e=io(t/LIFT),end=act.end||END,fin=clamp((t-end+480)/440);
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,vw,vh);
     g.fillStyle='rgba(255,255,255,'+(.86*e+.14*fin)+')';g.fillRect(0,0,vw,vh);
     act(g,t,e);
-    if(t>=END)go();
+    if(t>=end)go();
     busy.id=requestAnimationFrame(frame);
   }
   document.body.appendChild(el);room.classList.add(cls);busy.id=requestAnimationFrame(frame);
@@ -143,13 +144,37 @@ function tankAct(o){
     g.imageSmoothingQuality='high';g.drawImage(im,q[0]*w,q[1]*h,q[2]*w,q[3]*h);swim(g,0,0,w,h,performance.now()/1000);g.restore();
   }}
 
-[['.s-tank','lift-tank',tankAct],['.s-cube','lift-cube',cubeAct],['.s-lp','lift-lp',lpAct]].forEach(function(d){
+/* ---- กล่องฝึกผ่าตัดส่องกล้อง ----
+   ภาพ 3 ชั้น: ชุดกล่อง+โน้ตบุ๊ก (ไม่มีเครื่องมือ), ภาพจากกล้องในกล่อง, แขนเครื่องมือ
+   สองชั้นหลังเป็นแผ่นรวม 48 ภาพ เรียง 6 ช่องต่อแถว จังหวะตรงกันทุกภาพ */
+var LAP=/*LAP*/{"view":"desk-lap-view.webp?v=1","cell":[420,256],"m":{"src":"desk-lap.webp?v=1","hsrc":"desk-lap-hands.webp?v=1","W":1200,"box":[501.0,85.5,357.0,539.0],"hands":[438.0,331.0,406.5,237.0],"cell":[699,408],"scr":[[543.13,101.52],[787.72,99.31],[787.29,248.47],[545.54,251.81]]},"w":{"src":"desk-wide-lap.webp?v=1","hsrc":"desk-wide-lap-hands.webp?v=1","W":2400,"box":[960.71,63.57,520.71,745.71],"hands":[871.43,421.43,568.57,327.14],"cell":[685,394],"scr":[[1031.78,86.94],[1383.85,83.77],[1385.05,298.09],[1035.5,302.6]]}}/*END*/;
+var SEW=2000,lapPic={};
+function lapSprite(z){
+  if(!lapPic[z])lapPic[z]=[LAP[z].src,LAP[z].hsrc,LAP.view].map(function(u){var i=new Image();i.src=u;if(i.decode)i.decode().catch(function(){});return i});
+  return lapPic[z]}
+function lapAct(o){
+  var L=LAP[o.z],im=lapSprite(o.z);if(!im.every(function(i){return i.complete&&i.naturalWidth}))return null;
+  var s=o.r.width/L.W,b=L.box,h=L.hands,c=L.cell,q=L.scr,V=LAP.cell,x0=Math.min(b[0],h[0]),x1=Math.max(b[0]+b[2],h[0]+h[2]),c0=[(x0+x1)/2,b[1]+b[3]/2],p0=[o.r.left+c0[0]*s,o.r.top+c0[1]*s],k1=Math.min(o.vw*.94/(x1-x0),o.vh*.74/b[3],560/b[2]),w=k1*b[2],H=k1*b[3],cy=o.vh*.47;
+  function act(g,t,e){
+    var u=(t-LIFT*.55)/1000,hop=u>0?Math.exp(-u*5)*Math.sin(u*11):0,k=(s+(k1-s)*e)*(1+.07*hop),x=p0[0]+(o.cx-p0[0])*e,y=p0[1]+(cy-p0[1])*e-Math.sin(Math.PI*clamp(t/LIFT))*34*(1-e)-H*.03*hop;
+    var n=Math.min(47,Math.floor(clamp((t-LIFT)/SEW)*48)),i=n%6,j=(n-i)/6;
+    if(e>.3)shadow(g,o.cx,cy+H*.49,w*.56*(1-.08*hop),(e-.3)/.7);
+    g.save();g.translate(x,y);g.scale(k,k);g.translate(-c0[0],-c0[1]);g.imageSmoothingQuality='high';
+    g.drawImage(im[0],b[0],b[1],b[2],b[3]);
+    g.save();g.beginPath();q.forEach(function(p,m){m?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();g.clip(); // ภาพบนจอโน้ตบุ๊ก
+    g.transform((q[1][0]-q[0][0]+q[2][0]-q[3][0])/2/V[0],(q[1][1]-q[0][1]+q[2][1]-q[3][1])/2/V[0],(q[3][0]-q[0][0]+q[2][0]-q[1][0])/2/V[1],(q[3][1]-q[0][1]+q[2][1]-q[1][1])/2/V[1],(q[0][0]*3+q[1][0]+q[3][0]-q[2][0])/4,(q[0][1]*3+q[1][1]+q[3][1]-q[2][1])/4);
+    g.drawImage(im[2],i*V[0]+.5,j*V[1]+.5,V[0]-1,V[1]-1,-1.5,-1.5,V[0]+3,V[1]+3);g.restore();
+    g.drawImage(im[1],i*c[0],j*c[1],c[0],c[1],h[0],h[1],h[2],h[3]);g.restore();
+  }
+  act.end=LIFT+SEW+400;return act}
+
+[['.s-lap','lift-lap',lapAct],['.s-tank','lift-tank',tankAct],['.s-cube','lift-cube',cubeAct],['.s-lp','lift-lp',lpAct]].forEach(function(d){
   var link=document.querySelector(d[0]);if(!link)return;
   link.addEventListener('click',function(e){
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     e.preventDefault();busy?go():play(link,d[1],d[2]);
   })});
-addEventListener('load',function(){sprite(wide());tankSprite(wide())});addEventListener('resize',function(){sprite(wide());tankSprite(wide())});
+addEventListener('load',function(){sprite(wide());tankSprite(wide());lapSprite(wide())});addEventListener('resize',function(){sprite(wide());tankSprite(wide());lapSprite(wide())});
 addEventListener('pageshow',function(e){if(e.persisted)reset()});                                    // กด Back กลับมา ของวางอยู่ที่เดิม
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&busy&&busy.gone)reset()}); // กลับมาจากแอป Spotify
 addEventListener('keydown',function(e){if(e.key==='Escape'&&busy&&!busy.gone)reset()});
