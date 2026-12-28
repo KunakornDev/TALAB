@@ -147,7 +147,7 @@ function tankAct(o){
 /* ---- กล่องฝึกผ่าตัดส่องกล้อง ----
    ภาพ 3 ชั้น: ชุดกล่อง+โน้ตบุ๊ก (ไม่มีเครื่องมือ), ภาพจากกล้องในกล่อง, แขนเครื่องมือ
    สองชั้นหลังเป็นแผ่นรวม 48 ภาพ เรียง 6 ช่องต่อแถว จังหวะตรงกันทุกภาพ */
-var LAP=/*LAP*/{"view":"desk-lap-view.webp?v=1","cell":[420,256],"m":{"src":"desk-lap.webp?v=1","hsrc":"desk-lap-hands.webp?v=1","W":1200,"box":[501.0,85.5,357.0,539.0],"hands":[438.0,331.0,406.5,237.0],"cell":[699,408],"scr":[[543.13,101.52],[787.72,99.31],[787.29,248.47],[545.54,251.81]]},"w":{"src":"desk-wide-lap.webp?v=1","hsrc":"desk-wide-lap-hands.webp?v=1","W":2400,"box":[960.71,63.57,520.71,745.71],"hands":[871.43,421.43,568.57,327.14],"cell":[685,394],"scr":[[1031.78,86.94],[1383.85,83.77],[1385.05,298.09],[1035.5,302.6]]}}/*END*/;
+var LAP=/*LAP*/{"view":"desk-lap-view.webp?v=1","cell":[420,256],"m":{"src":"desk-lap.webp?v=1","hsrc":"desk-lap-hands.webp?v=2","W":1200,"box":[501.0,85.5,357.0,539.0],"hands":[437.0,381.5,396.5,188.0],"cell":[682,323],"scr":[[543.13,101.52],[787.72,99.31],[787.29,248.47],[545.54,251.81]]},"w":{"src":"desk-wide-lap.webp?v=1","hsrc":"desk-wide-lap-hands.webp?v=2","W":2400,"box":[960.71,63.57,520.71,745.71],"hands":[870.0,469.29,550.71,281.43],"cell":[663,339],"scr":[[1031.78,86.94],[1383.85,83.77],[1385.05,298.09],[1035.5,302.6]]}}/*END*/;
 var SEW=2000,lapPic={};
 function lapSprite(z){
   if(!lapPic[z])lapPic[z]=[LAP[z].src,LAP[z].hsrc,LAP.view].map(function(u){var i=new Image();i.src=u;if(i.decode)i.decode().catch(function(){});return i});
